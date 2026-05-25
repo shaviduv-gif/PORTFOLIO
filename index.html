@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shavidu Vimukthi | Full Stack Engineer & UI Architect</title>
+  <meta name="description" content="Professional portfolio of Shavidu Vimukthi, a Full Stack Developer and UI/UX Architect specializing in clean code architectures, React, Node.js, and cloud systems." />
+  
+  <!-- Tailwind CSS v3 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter and Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          },
+          animation: {
+            'float-slow': 'float 8s ease-in-out infinite',
+            'float-medium': 'float 6s ease-in-out infinite 1s',
+            'float-fast': 'float 4s ease-in-out infinite 0.5s',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.2);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.4);
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: rgba(168, 85, 247, 0.2);
+    }
+    .dark ::-webkit-scrollbar-thumb:hover {
+      background: rgba(168, 85, 247, 0.4);
+    }
+
+    /* Keyframes for anti-gravity animations */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(3deg); }
+    }
+
+    @keyframes floatNoRotate {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.6;
+        filter: blur(24px);
+      }
+      50% {
+        transform: scale(1.08);
+        opacity: 0.85;
+        filter: blur(28px);
+      }
+    }
+    
+    @keyframes borderPulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 15px rgba(59, 130, 246, 0.4), 0 0 3px rgba(236, 72, 153, 0.2);
+      }
+      50% {
+        transform: scale(1.02);
+        box-shadow: 0 0 25px rgba(168, 85, 247, 0.75), 0 0 8px rgba(236, 72, 153, 0.4);
+      }
+    }
+
+    .animate-float-norotate {
+      animation: floatNoRotate 8s ease-in-out infinite;
+    }
+
+    .animate-glow-shift {
+      background-size: 200% 200%;
+      animation: pulseGlow 4s ease-in-out infinite, gradientShift 8s ease infinite;
+    }
+
+    .animate-border-shift {
+      background-size: 200% 200%;
+      animation: borderPulse 4s ease-in-out infinite, gradientShift 8s ease infinite;
+    }
+
+    html, body {
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+      transition: background-color 0.5s ease, color 0.3s ease;
+    }
+
+    /* Blur glassmorphism mesh styling */
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .dark .glass-nav {
+      background: rgba(9, 9, 11, 0.75);
+    }
+
+    /* Glow boundaries for Cyberpunk theme */
+    .cyber-glow {
+      box-shadow: 0 0 15px rgba(168, 85, 247, 0.1), 0 0 3px rgba(236, 72, 153, 0.1);
+    }
+    .cyber-card-glow:hover {
+      box-shadow: 0 0 25px rgba(168, 85, 247, 0.2), 0 0 5px rgba(236, 72, 153, 0.15);
+    }
+
+    /* Hide scrollbar utilities */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+
+  <!-- React 18 and Babel CDNs -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col antialiased">
+  
+  <div id="root" class="min-h-screen flex flex-col flex-1"></div>
+
+  <!-- React Application Scripts compiled by Babel in browser -->
+  <script type="text/babel">
+    const { useState, useEffect, useContext, useRef, useCallback, createContext } = React;
+
+    // ==========================================
+    // 1. BRAND & INTERACTIVE SVG ICONS DEFINITIONS
+    // ==========================================
+    const SparklesIcon = ({ className = "w-5 h-5", ...props }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} {...props}>
+        <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275Z"/>
+        <path d="m5 3 1 2.5L8.5 6 6 7 5 9.5 4 7 1.5 6 4 5.5Z"/><path d="m19 17 1 2.5 2.5.5-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1Z"/>
+      </svg>
+    );
+
+    const SunIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+      </svg>
+    );
+
+    const MoonIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+      </svg>
+    );
+
+    const SearchIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+      </svg>
+    );
+
+    const UserIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+      </svg>
+    );
+
+    const LogOutIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>
+      </svg>
+    );
+
+    const MenuIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+      </svg>
+    );
+
+    const XIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/>
+      </svg>
+    );
+
+    const ArrowRightIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+      </svg>
+    );
+
+    const CodeIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+      </svg>
+    );
+
+    const CpuIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 15h3"/><path d="M1 9h3"/><path d="M1 15h3"/>
+      </svg>
+    );
+
+    const CloudLightningIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M6 16.3A7 7 0 0 1 9.31 3h.69a6 6 0 0 1 5.7 8.1 5 5 0 0 1-.7 9.8H9a6 6 0 0 1-3-11.7"/><path d="m13 13-3 5h4l-3 5"/>
+      </svg>
+    );
+
+    const LayersIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="m12 3-10 5 10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>
+      </svg>
+    );
+
+    const KanbanSquareIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 7v7"/><path d="M12 7v10"/><path d="M16 7v4"/>
+      </svg>
+    );
+
+    const ShieldAlertIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M20 13c0 5-3.5 7.5-7.66 9.7a1 1 0 0 1-.68 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 .76-.97l8-2a1 1 0 0 1 .48 0l8 2A1 1 0 0 1 20 6v7z"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>
+      </svg>
+    );
+
+    const ExternalLinkIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+      </svg>
+    );
+
+    const GithubIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>
+      </svg>
+    );
+
+    const LinkedinIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>
+      </svg>
+    );
+
+    const BriefcaseIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>
+      </svg>
+    );
+
+    const GraduationCapIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"/><path d="M21.5 12v6"/>
+      </svg>
+    );
+
+    const CompassIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+      </svg>
+    );
+
+    const HammerIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="m15 12-8.5 8.5a2.12 2.12 0 1 1-3-3L12 9"/><path d="M17.64 15 22 10.64"/><path d="m21 16-8.5-8.5"/><path d="m14 3 6.5 6.5"/><path d="m8 14-5.5-5.5a2.12 2.12 0 1 1 3-3L11 8"/>
+      </svg>
+    );
+
+    const MonitorIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/>
+      </svg>
+    );
+
+    const ServerIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/><line x1="10" x2="14" y1="6" y2="6"/><line x1="10" x2="14" y1="18" y2="18"/>
+      </svg>
+    );
+
+    const MailIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+      </svg>
+    );
+
+    const MapPinIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+      </svg>
+    );
+
+    const ClockIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+      </svg>
+    );
+
+    const DownloadIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>
+      </svg>
+    );
+
+    const SendIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+      </svg>
+    );
+
+    const CheckCircle2Icon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/>
+      </svg>
+    );
+
+    const AlertCircleIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>
+      </svg>
+    );
+
+    const ShieldCheckIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M20 13c0 5-3.5 7.5-7.66 9.7a1 1 0 0 1-.68 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 .76-.97l8-2a1 1 0 0 1 .48 0l8 2A1 1 0 0 1 20 6v7z"/><path d="m9 12 2 2 4-4"/>
+      </svg>
+    );
+
+    const InfoIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+      </svg>
+    );
+
+    const BotIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>
+      </svg>
+    );
+
+    const LockIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+      </svg>
+    );
+
+    const EyeIcon = ({ className = "w-5 h-5" }) => (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+        <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>
+      </svg>
+    );
+
+
+    // ==========================================
+    // 2. CONTEXTS & STATE PROVIDERS
+    // ==========================================
+    const ThemeContext = createContext();
+    const AuthContext = createContext();
+
+    function ThemeProvider({ children }) {
+      const [theme, setTheme] = useState(() => {
+        const saved = localStorage.getItem('theme');
+        if (saved) return saved;
+        return 'dark'; // Default Cyberpunk
+      });
+
+      useEffect(() => {
+        const root = document.documentElement;
+        if (theme === 'dark') {
+          root.classList.add('dark');
+          root.style.colorScheme = 'dark';
+        } else {
+          root.classList.remove('dark');
+          root.style.colorScheme = 'light';
+        }
+        localStorage.setItem('theme', theme);
+      }, [theme]);
+
+      const toggleTheme = () => setTheme(prev => prev === 'dark' ? 'light' : 'dark');
+
+      return (
+        <ThemeContext.Provider value={{ theme, toggleTheme, isDark: theme === 'dark' }}>
+          {children}
+        </ThemeContext.Provider>
+      );
+    }
+
+    function AuthProvider({ children }) {
+      const [user, setUser] = useState(() => {
+        const saved = localStorage.getItem('user');
+        return saved ? JSON.parse(saved) : null;
+      });
+
+      const [toast, setToast] = useState(null);
+
+      const showToast = useCallback((message, type = 'success') => {
+        setToast({ message, type });
+        setTimeout(() => setToast(null), 3500);
+      }, []);
+
+      const login = (email, password) => {
+        if (!email.includes('@')) {
+          showToast('Please enter a valid email address.', 'error');
+          return false;
+        }
+        const mockUser = {
+          email,
+          name: email.split('@')[0].replace(/[^a-zA-Z]/g, ' '),
+          avatarUrl: `https://api.dicebear.com/7.x/bottts/svg?seed=${email}`
+        };
+        setUser(mockUser);
+        localStorage.setItem('user', JSON.stringify(mockUser));
+        showToast(`Welcome back, ${mockUser.name}!`, 'success');
+        return true;
+      };
+
+      const signup = (name, email, password) => {
+        if (!name.trim() || !email.includes('@') || password.length < 6) {
+          showToast('Failed to validate fields.', 'error');
+          return false;
+        }
+        const mockUser = {
+          email,
+          name,
+          avatarUrl: `https://api.dicebear.com/7.x/bottts/svg?seed=${email}`
+        };
+        setUser(mockUser);
+        localStorage.setItem('user', JSON.stringify(mockUser));
+        showToast(`Account created! Welcome, ${name}!`, 'success');
+        return true;
+      };
+
+      const logout = () => {
+        setUser(null);
+        localStorage.removeItem('user');
+        showToast('Session logged out.', 'info');
+      };
+
+      return (
+        <AuthContext.Provider value={{ user, login, signup, logout, toast, showToast }}>
+          {children}
+        </AuthContext.Provider>
+      );
+    }
+
+
+    // ==========================================
+    // 3. SHARED COMPONENTS & ANIMATIONS
+    // ==========================================
+    
+    // Background Glow Meshes (Anti-gravity background blobs)
+    function FloatingShapes() {
+      const { isDark } = useContext(ThemeContext);
+      return (
+        <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+          <div className={`absolute -top-40 -left-40 w-96 h-96 rounded-full filter blur-[100px] opacity-40 transition-all duration-[2000ms] animate-float-slow ${
+            isDark ? 'bg-gradient-to-tr from-purple-600 via-indigo-600 to-pink-500' : 'bg-gradient-to-tr from-blue-400 via-cyan-300 to-sky-400'
+          }`} />
+          <div className={`absolute top-1/2 -right-40 w-[450px] h-[450px] rounded-full filter blur-[120px] opacity-30 transition-all duration-[2000ms] animate-float-medium ${
+            isDark ? 'bg-gradient-to-br from-indigo-700 via-pink-600 to-purple-800' : 'bg-gradient-to-br from-cyan-400 via-teal-300 to-blue-500'
+          }`} />
+          {isDark && (
+            <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.01)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.01)_1px,transparent_1px)] bg-[size:40px_40px] opacity-30" />
+          )}
+        </div>
+      );
+    }
+
+    // Top Navigation Header
+    function Navbar({ activePage, setActivePage, onOpenSearch, onOpenAuth }) {
+      const { isDark, toggleTheme } = useContext(ThemeContext);
+      const { user, logout } = useContext(AuthContext);
+      const [isOpen, setIsOpen] = useState(false);
+      const [showDropdown, setShowDropdown] = useState(false);
+
+      const navItems = [
+        { id: 'home', label: 'Home' },
+        { id: 'projects', label: 'Projects' },
+        { id: 'experience', label: 'Experience' },
+        { id: 'services', label: 'Services' },
+        { id: 'contact', label: 'Contact' },
+      ];
+
+      return (
+        <nav className="sticky top-0 z-50 w-full transition-all duration-300 border-b glass-nav border-slate-200/50 dark:border-slate-800/50">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center justify-between h-16">
+              
+              {/* Logo / Brand Name */}
+              <div 
+                onClick={() => { setActivePage('home'); setIsOpen(false); }}
+                className="flex items-center gap-2 cursor-pointer font-bold text-xl tracking-tight text-slate-900 dark:text-slate-100 group"
+              >
+                <div className="p-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 dark:from-indigo-500 dark:to-pink-500 text-white shadow-md shadow-blue-500/20 dark:shadow-purple-500/20">
+                  <SparklesIcon className="w-4 h-4" />
+                </div>
+                <span>
+                  Shavidu<span className="font-light text-blue-600 dark:text-purple-400">.V</span>
+                </span>
+              </div>
+
+              {/* Desktop Nav Items */}
+              <div className="hidden md:flex items-center space-x-1 lg:space-x-4">
+                {navItems.map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => setActivePage(item.id)}
+                    className={`relative px-3 py-2 text-sm font-semibold transition-colors duration-200 cursor-pointer ${
+                      activePage === item.id
+                        ? 'text-blue-600 dark:text-purple-400'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                    }`}
+                  >
+                    {item.label}
+                    {activePage === item.id && (
+                      <div className="absolute bottom-0 left-3 right-3 h-0.5 rounded-full bg-blue-600 dark:bg-purple-500 transition-all duration-300" />
+                    )}
+                  </button>
+                ))}
+              </div>
+
+              {/* Controls */}
+              <div className="hidden md:flex items-center space-x-3">
+                <button
+                  onClick={onOpenSearch}
+                  className="p-2 rounded-xl text-slate-500 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-900 border border-slate-200/40 dark:border-slate-800/40 transition-colors flex items-center gap-1.5 cursor-pointer text-xs"
+                  title="Search (Ctrl+K)"
+                >
+                  <SearchIcon className="w-4 h-4" />
+                  <kbd className="hidden lg:inline-block px-1.5 py-0.5 text-[10px] font-mono border rounded bg-slate-50 dark:bg-slate-950 border-slate-300 dark:border-slate-700 opacity-60">Ctrl K</kbd>
+                </button>
+
+                <button
+                  onClick={toggleTheme}
+                  className="p-2 rounded-xl text-slate-500 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-900 border border-slate-200/40 dark:border-slate-800/40 transition-all cursor-pointer"
+                >
+                  {isDark ? <SunIcon className="w-4 h-4" /> : <MoonIcon className="w-4 h-4" />}
+                </button>
+
+                {user ? (
+                  <div className="relative">
+                    <button
+                      onClick={() => setShowDropdown(!showDropdown)}
+                      className="flex items-center gap-2 p-1 pr-3 rounded-full hover:bg-slate-100 dark:hover:bg-slate-900 border border-slate-200/40 dark:border-slate-800/40 transition-colors"
+                    >
+                      <img src={user.avatarUrl} alt={user.name} className="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 border border-blue-500/20 dark:border-purple-500/20" />
+                      <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 max-w-[80px] truncate">{user.name.split(' ')[0]}</span>
+                    </button>
+                    {showDropdown && (
+                      <>
+                        <div className="fixed inset-0 z-10" onClick={() => setShowDropdown(false)} />
+                        <div className="absolute right-0 mt-2 w-48 rounded-xl border bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-800 shadow-xl z-20 overflow-hidden">
+                          <div className="px-4 py-3 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/30">
+                            <p className="text-[10px] text-slate-400">Signed in as</p>
+                            <p className="text-xs font-bold text-slate-700 dark:text-slate-300 truncate">{user.email}</p>
+                          </div>
+                          <div className="p-1">
+                            <button
+                              onClick={() => { logout(); setShowDropdown(false); }}
+                              className="flex w-full items-center gap-2 px-3 py-2 text-xs text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/20 rounded-lg transition-colors text-left"
+                            >
+                              <LogOutIcon className="w-3.5 h-3.5" />
+                              Log out
+                            </button>
+                          </div>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                ) : (
+                  <button
+                    onClick={onOpenAuth}
+                    className="px-4 py-1.5 rounded-xl text-xs font-bold transition-all bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 dark:from-indigo-500 dark:to-pink-500 dark:hover:from-indigo-600 dark:hover:to-pink-600 text-white shadow-md cursor-pointer"
+                  >
+                    Sign In
+                  </button>
+                )}
+              </div>
+
+              {/* Mobile Menu Burger */}
+              <div className="flex md:hidden items-center space-x-2">
+                <button onClick={onOpenSearch} className="p-2 rounded-xl text-slate-500 dark:text-slate-400"><SearchIcon className="w-5 h-5" /></button>
+                <button onClick={toggleTheme} className="p-2 rounded-xl text-slate-500 dark:text-slate-400">{isDark ? <SunIcon className="w-5 h-5" /> : <MoonIcon className="w-5 h-5" />}</button>
+                <button onClick={() => setIsOpen(!isOpen)} className="p-2 rounded-xl text-slate-500 dark:text-slate-400">{isOpen ? <XIcon className="w-5 h-5" /> : <MenuIcon className="w-5 h-5" />}</button>
+              </div>
+
+            </div>
+          </div>
+
+          {/* Mobile Panel */}
+          {isOpen && (
+            <div className="md:hidden border-t bg-white dark:bg-slate-950 border-slate-200/50 dark:border-slate-800/50">
+              <div className="px-4 py-3 space-y-1">
+                {navItems.map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => { setActivePage(item.id); setIsOpen(false); }}
+                    className={`block w-full text-left px-3 py-2 rounded-xl text-base font-semibold transition-colors ${
+                      activePage === item.id
+                        ? 'bg-blue-50 text-blue-600 dark:bg-purple-950/20 dark:text-purple-400'
+                        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+                <div className="pt-4 pb-2 border-t border-slate-200 dark:border-slate-800 flex flex-col gap-2">
+                  {user ? (
+                    <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-900/50">
+                      <div className="flex items-center gap-2">
+                        <img src={user.avatarUrl} alt={user.name} className="w-9 h-9 rounded-full bg-slate-200" />
+                        <div>
+                          <p className="text-sm font-bold text-slate-800 dark:text-slate-200">{user.name}</p>
+                          <p className="text-xs text-slate-400 truncate max-w-[150px]">{user.email}</p>
+                        </div>
+                      </div>
+                      <button onClick={logout} className="p-2 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/20"><LogOutIcon className="w-5 h-5" /></button>
+                    </div>
+                  ) : (
+                    <button onClick={() => { setIsOpen(false); onOpenAuth(); }} className="w-full text-center px-4 py-2.5 rounded-xl font-bold bg-gradient-to-r from-blue-600 to-cyan-500 dark:from-indigo-500 dark:to-pink-500 text-white">Sign In / Sign Up</button>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
+        </nav>
+      );
+    }
+
+    // Dynamic Toast Notification popup
+    function Toast() {
+      const { toast } = useContext(AuthContext);
+      if (!toast) return null;
+
+      const icons = {
+        success: <CheckCircle2Icon className="w-5 h-5 text-emerald-400" />,
+        error: <AlertCircleIcon className="w-5 h-5 text-rose-400" />,
+        info: <InfoIcon className="w-5 h-5 text-indigo-400" />
+      };
+
+      const bgStyles = {
+        success: 'border-emerald-500/20 bg-emerald-950/30 text-emerald-100',
+        error: 'border-rose-500/20 bg-rose-950/30 text-rose-100',
+        info: 'border-indigo-500/20 bg-indigo-950/30 text-indigo-100'
+      };
+
+      return (
+        <div className="fixed bottom-6 left-6 z-[9999] pointer-events-none transition-all duration-500 transform translate-y-0 opacity-100">
+          <div className={`flex items-center gap-3 px-4 py-3 rounded-xl border backdrop-blur-xl shadow-2xl ${bgStyles[toast.type]}`}>
+            {icons[toast.type]}
+            <span className="text-xs font-semibold">{toast.message}</span>
+          </div>
+        </div>
+      );
+    }
+
+    // Authentication Dialog overlay
+    function AuthModal({ isOpen, onClose }) {
+      const { login, signup } = useContext(AuthContext);
+      const [isLogin, setIsLogin] = useState(true);
+      const [name, setName] = useState('');
+      const [email, setEmail] = useState('');
+      const [password, setPassword] = useState('');
+      const [errors, setErrors] = useState({});
+
+      useEffect(() => {
+        setName(''); setEmail(''); setPassword(''); setErrors({});
+      }, [isOpen, isLogin]);
+
+      if (!isOpen) return null;
+
+      const handleValidate = () => {
+        const errs = {};
+        if (!isLogin && !name.trim()) errs.name = 'Name is required';
+        if (!email.trim() || !email.includes('@')) errs.email = 'Valid email is required';
+        if (password.length < 6) errs.password = 'Password must be at least 6 characters';
+        setErrors(errs);
+        return Object.keys(errs).length === 0;
+      };
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        if (!handleValidate()) return;
+
+        const ok = isLogin ? login(email, password) : signup(name, email, password);
+        if (ok) onClose();
+      };
+
+      return (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm" onClick={onClose} />
+          
+          <div className="relative w-full max-w-md overflow-hidden rounded-2xl border bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-800 shadow-2xl p-6 md:p-8 z-10 animate-float-fast">
+            <button onClick={onClose} className="absolute top-4 right-4 p-1 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-white"><XIcon className="w-4 h-4" /></button>
+            
+            <div className="flex flex-col items-center mb-6 text-center">
+              <div className="w-12 h-12 rounded-xl bg-blue-100 dark:bg-purple-950/50 flex items-center justify-center text-blue-600 dark:text-purple-400 mb-3 border border-blue-200/50"><ShieldCheckIcon className="w-6 h-6" /></div>
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white">{isLogin ? 'Welcome Back' : 'Create Account'}</h3>
+              <p className="text-xs text-slate-500 mt-1">{isLogin ? 'Sign in to access mock secure spaces' : 'Register a mock profile session'}</p>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {!isLogin && (
+                <div>
+                  <label className="block text-[10px] font-bold text-slate-400 mb-1 uppercase tracking-wider">Name</label>
+                  <input type="text" placeholder="John Doe" value={name} onChange={(e) => setName(e.target.value)} className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-purple-500 text-slate-900 dark:text-white" />
+                  {errors.name && <p className="text-[10px] text-rose-500 mt-1">{errors.name}</p>}
+                </div>
+              )}
+              <div>
+                <label className="block text-[10px] font-bold text-slate-400 mb-1 uppercase tracking-wider">Email Address</label>
+                <input type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-purple-500 text-slate-900 dark:text-white" />
+                {errors.email && <p className="text-[10px] text-rose-500 mt-1">{errors.email}</p>}
+              </div>
+              <div>
+                <label className="block text-[10px] font-bold text-slate-400 mb-1 uppercase tracking-wider">Password</label>
+                <input type="password" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-purple-500 text-slate-900 dark:text-white" />
+                {errors.password && <p className="text-[10px] text-rose-500 mt-1">{errors.password}</p>}
+              </div>
+
+              <button type="submit" class="w-full py-2.5 bg-gradient-to-r from-blue-600 to-cyan-500 dark:from-indigo-500 dark:to-pink-500 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 group cursor-pointer">
+                <span>{isLogin ? 'Sign In' : 'Create Account'}</span>
+                <ArrowRightIcon className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </button>
+            </form>
+
+            <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 text-center">
+              <button onClick={() => setIsLogin(!isLogin)} className="text-xs text-blue-600 dark:text-purple-400 hover:underline font-semibold">
+                {isLogin ? "Don't have an account? Sign up" : 'Already have an account? Sign in'}
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // Global Search Modal trigger panel
+    function GlobalSearch({ isOpen, onClose, setActivePage, setSelectedTag }) {
+      const [query, setQuery] = useState('');
+      const [results, setResults] = useState([]);
+      const inputRef = useRef(null);
+
+      const SEARCH_INDEX = [
+        { id: 'home', title: 'Home', type: 'page', desc: 'Hero section, stats counters, and design philosophy.', action: () => setActivePage('home') },
+        { id: 'projects', title: 'Projects Grid', type: 'page', desc: 'Filterable list of engineering developments.', action: () => setActivePage('projects') },
+        { id: 'experience', title: 'Experience Timeline', type: 'page', desc: 'Work history, degrees, and scroll animations.', action: () => setActivePage('experience') },
+        { id: 'services', title: 'Services Catalog', type: 'page', desc: 'Full-stack development, UX, and API integrations.', action: () => setActivePage('services') },
+        { id: 'contact', title: 'Contact Page', type: 'page', desc: 'Floating-label contact form and social accounts.', action: () => setActivePage('contact') },
+        
+        { id: 'proj-ecommerce', title: 'Enterprise E-Commerce', type: 'project', desc: 'React, Node, TypeScript e-commerce engine.', action: () => { setActivePage('projects'); setSelectedTag('React'); } },
+        { id: 'proj-aws', title: 'Cloud Infrastructure Dashboard', type: 'project', desc: 'AWS monitoring telemetry interfaces.', action: () => { setActivePage('projects'); setSelectedTag('Cloud'); } },
+        { id: 'proj-ai', title: 'AI Assistant Interface', type: 'project', desc: 'Next.js Pinecone vector AI chatbot layout.', action: () => { setActivePage('projects'); setSelectedTag('Next.js'); } },
+
+        { id: 'srv-dev', title: 'Custom Web Development', type: 'service', desc: 'Building clean code Full Stack apps.', action: () => setActivePage('services') },
+        { id: 'srv-motion', title: 'UI/UX & Motion Design', type: 'service', desc: 'High-fidelity wireframing and micro-interactions.', action: () => setActivePage('services') }
+      ];
+
+      useEffect(() => {
+        if (isOpen) {
+          setTimeout(() => inputRef.current?.focus(), 150);
+          setQuery('');
+          setResults(SEARCH_INDEX.slice(0, 5));
+        }
+      }, [isOpen]);
+
+      useEffect(() => {
+        if (!query.trim()) {
+          setResults(SEARCH_INDEX.slice(0, 5));
+          return;
+        }
+        const filtered = SEARCH_INDEX.filter(
+          item => item.title.toLowerCase().includes(query.toLowerCase()) || 
+                  item.desc.toLowerCase().includes(query.toLowerCase()) ||
+                  item.type.toLowerCase().includes(query.toLowerCase())
+        );
+        setResults(filtered);
+      }, [query]);
+
+      if (!isOpen) return null;
+
+      return (
+        <div className="fixed inset-0 z-50 flex items-start justify-center pt-[10vh] px-4">
+          <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm" onClick={onClose} />
+          
+          <div className="relative w-full max-w-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden z-10 flex flex-col">
+            <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-100 dark:border-slate-800">
+              <SearchIcon className="w-5 h-5 text-slate-400" />
+              <input 
+                ref={inputRef} 
+                type="text" 
+                placeholder="Search pages, projects, services..." 
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                className="flex-1 bg-transparent text-sm focus:outline-none text-slate-900 dark:text-slate-100"
+              />
+              <span className="px-1.5 py-0.5 text-[9px] font-mono border rounded bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-400">ESC</span>
+            </div>
+
+            <div className="max-h-[300px] overflow-y-auto p-2 space-y-0.5">
+              {results.length > 0 ? (
+                results.map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => { item.action(); onClose(); }}
+                    className="w-full flex items-center justify-between p-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-900 text-left transition-colors cursor-pointer group"
+                  >
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <p className="text-xs font-bold text-slate-800 dark:text-slate-200 truncate">{item.title}</p>
+                        <span className="px-1 py-0.2 text-[8px] font-bold rounded uppercase tracking-wider bg-slate-100 dark:bg-slate-900 text-slate-500">{item.type}</span>
+                      </div>
+                      <p className="text-[10px] text-slate-400 mt-0.5">{item.desc}</p>
+                    </div>
+                    <ArrowRightIcon className="w-4 h-4 text-blue-600 dark:text-purple-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  </button>
+                ))
+              ) : (
+                <div className="py-8 text-center text-xs text-slate-400">No results found for "{query}"</div>
+              )}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // Client-side chatbot FAB + window
+    function Chatbot({ setActivePage }) {
+      const [isOpen, setIsOpen] = useState(false);
+      const [messages, setMessages] = useState([]);
+      const [isTyping, setIsTyping] = useState(false);
+      const [input, setInput] = useState('');
+      const chatEndRef = useRef(null);
+
+      const BOT_PRESETS = {
+        welcome: {
+          text: "Hi! I am Shavidu's interactive virtual assistant. Ask me anything, or pick a path below to see details:",
+          options: [
+            { label: "🚀 Skill Sets", value: "skills" },
+            { label: "📁 Projects Portfolio", value: "projects" },
+            { label: "💼 Hiring & Rates", value: "hire" }
+          ]
+        },
+        skills: {
+          text: "Shavidu Vimukthi has expert proficiency in:\n• Frontend: React 19, Tailwind v4, Next.js, Framer Motion\n• Backend: Node.js (Fastify/Express), PostgreSQL, Redis\n• Cloud: AWS integrations, Docker container pipelines.",
+          options: [{ label: "View Projects", value: "projects" }, { label: "Main Menu", value: "welcome" }]
+        },
+        projects: {
+          text: "Some featured works include:\n• Enterprise E-Commerce: integrated Stripe pipelines.\n• Cloud Dashboard: real-time container analytics tracking.\n• API Router Gateway: high-throughput token rate-limiting.",
+          options: [{ label: "Hire Shavidu", value: "hire" }, { label: "Main Menu", value: "welcome" }]
+        },
+        hire: {
+          text: "Shavidu is available for full-time contracts and freelance integrations. Rates start around $60/hr. Send a detailed message via the Contact page or email: shaviduv@gmail.com",
+          options: [{ label: "Main Menu", value: "welcome" }]
+        }
+      };
+
+      useEffect(() => {
+        if (messages.length === 0) {
+          setMessages([
+            { id: 1, sender: 'bot', text: BOT_PRESETS.welcome.text, options: BOT_PRESETS.welcome.options }
+          ]);
+        }
+      }, []);
+
+      useEffect(() => {
+        chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+      }, [messages, isTyping]);
+
+      const handleReply = (value) => {
+        setIsTyping(true);
+        setTimeout(() => {
+          const preset = BOT_PRESETS[value] || BOT_PRESETS.welcome;
+          setMessages(prev => [...prev, {
+            id: Date.now(),
+            sender: 'bot',
+            text: preset.text,
+            options: preset.options
+          }]);
+          setIsTyping(false);
+        }, 750);
+      };
+
+      const handleOptionClick = (opt) => {
+        setMessages(prev => [...prev, { id: Date.now(), sender: 'user', text: opt.label }]);
+        handleReply(opt.value);
+
+        if (opt.value === 'projects') setActivePage('projects');
+        else if (opt.value === 'hire') setActivePage('contact');
+        else if (opt.value === 'skills') setActivePage('experience');
+      };
+
+      const handleSend = (e) => {
+        e.preventDefault();
+        if (!input.trim()) return;
+
+        const txt = input.trim();
+        setMessages(prev => [...prev, { id: Date.now(), sender: 'user', text: txt }]);
+        setInput('');
+
+        const lower = txt.toLowerCase();
+        let key = 'welcome';
+        if (lower.includes('skill') || lower.includes('stack') || lower.includes('experience')) key = 'skills';
+        else if (lower.includes('project') || lower.includes('work') || lower.includes('portfolio')) key = 'projects';
+        else if (lower.includes('hire') || lower.includes('contact') || lower.includes('price') || lower.includes('cost')) key = 'hire';
+        
+        handleReply(key);
+      };
+
+      return (
+        <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
+          {isOpen && (
+            <div className="w-[320px] sm:w-[360px] h-[450px] rounded-2xl border bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col mb-4 bg-clip-padding animate-float-fast">
+              
+              {/* Chat Header */}
+              <div className="px-4 py-3 bg-gradient-to-r from-blue-600 to-cyan-500 dark:from-indigo-500 dark:to-pink-500 text-white flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <BotIcon className="w-5 h-5" />
+                  <div>
+                    <h4 className="text-xs font-bold leading-none">Shavidu's Assistant</h4>
+                    <span className="text-[9px] text-emerald-300 font-medium flex items-center gap-1 mt-0.5">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> Online
+                    </span>
+                  </div>
+                </div>
+                <button onClick={() => setIsOpen(false)} className="p-0.5 rounded hover:bg-white/10"><XIcon className="w-4 h-4" /></button>
+              </div>
+
+              {/* Message viewport */}
+              <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-50/50 dark:bg-slate-950/40">
+                {messages.map((msg) => (
+                  <div key={msg.id} className={`flex gap-2 ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
+                    {msg.sender === 'bot' && (
+                      <div className="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-900 flex items-center justify-center shrink-0 border border-slate-200 dark:border-slate-800">
+                        <BotIcon className="w-3.5 h-3.5 text-blue-600 dark:text-purple-400" />
+                      </div>
+                    )}
+                    <div className="max-w-[80%]">
+                      <div className={`px-3.5 py-2 rounded-2xl text-[11px] leading-relaxed whitespace-pre-line ${
+                        msg.sender === 'user' ? 'bg-blue-600 dark:bg-purple-600 text-white rounded-tr-none' : 'bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 rounded-tl-none border border-slate-100 dark:border-slate-800 shadow-sm'
+                      }`}>{msg.text}</div>
+                      
+                      {msg.sender === 'bot' && msg.options && (
+                        <div className="flex flex-wrap gap-1.5 mt-2">
+                          {msg.options.map((opt, oIdx) => (
+                            <button
+                              key={oIdx}
+                              onClick={() => handleOptionClick(opt)}
+                              className="px-2.5 py-1 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[9px] font-bold text-slate-600 dark:text-slate-400 hover:border-blue-500 hover:text-blue-500 transition-colors cursor-pointer"
+                            >
+                              {opt.label}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ))}
+                
+                {isTyping && (
+                  <div className="flex gap-2 justify-start">
+                    <div className="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-900 flex items-center justify-center shrink-0 border border-slate-200 dark:border-slate-800">
+                      <BotIcon className="w-3.5 h-3.5 text-blue-600 dark:text-purple-400" />
+                    </div>
+                    <div className="px-3.5 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl rounded-tl-none flex items-center gap-1">
+                      <span className="w-1 h-1 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></span>
+                      <span className="w-1 h-1 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></span>
+                      <span className="w-1 h-1 bg-slate-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></span>
+                    </div>
+                  </div>
+                )}
+                <div ref={chatEndRef} />
+              </div>
+
+              {/* Message form input */}
+              <form onSubmit={handleSend} className="p-3 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 flex gap-2">
+                <input 
+                  type="text" 
+                  placeholder="Ask about skills, projects..." 
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  className="flex-1 px-3 py-1.5 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:ring-1 focus:ring-blue-500 dark:focus:ring-purple-500 text-slate-900 dark:text-white"
+                />
+                <button type="submit" disabled={!input.trim()} className="p-1.5 rounded-xl bg-blue-600 dark:bg-purple-600 text-white disabled:opacity-40 cursor-pointer"><SendIcon className="w-3.5 h-3.5" /></button>
+              </form>
+            </div>
+          )}
+
+          {/* Trigger Button */}
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="w-12 h-12 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 dark:from-indigo-500 dark:to-pink-500 text-white flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all cursor-pointer relative"
+          >
+            {isOpen ? <XIcon className="w-5 h-5 animate-pulse" /> : (
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            )}
+          </button>
+        </div>
+      );
+    }
+
+    // Modern glassmorphism Footer
+    function Footer({ setActivePage }) {
+      const year = new Date().getFullYear();
+      return (
+        <footer className="w-full mt-auto border-t border-slate-200/50 dark:border-slate-800/50 bg-white/40 dark:bg-slate-950/40 backdrop-blur-sm transition-all duration-300 relative z-10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+              
+              <div 
+                onClick={() => setActivePage('home')}
+                className="flex items-center gap-2 cursor-pointer font-bold tracking-tight text-slate-800 dark:text-slate-200 group"
+              >
+                <SparklesIcon className="w-4 h-4 text-blue-600 dark:text-purple-400 group-hover:rotate-12 transition-transform" />
+                <span className="text-sm font-semibold">Shavidu Vimukthi</span>
+              </div>
+
+              <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+                {['home', 'projects', 'experience', 'services', 'contact'].map((page) => (
+                  <button
+                    key={page}
+                    onClick={() => setActivePage(page)}
+                    className="capitalize hover:text-blue-600 dark:hover:text-purple-400 transition-colors cursor-pointer"
+                  >
+                    {page}
+                  </button>
+                ))}
+              </div>
+
+              <div className="text-[10px] text-slate-400 dark:text-slate-500 text-center md:text-right">
+                &copy; {year} Shavidu Vimukthi. All rights reserved. Built with React & Tailwind.
+              </div>
+            </div>
+          </div>
+        </footer>
+      );
+    }
+
+
+    // ==========================================
+    // 4. PAGES
+    // ==========================================
+
+    // Typing effect component
+    function TypingText() {
+      const words = ["Full Stack Engineer", "UI/UX Architect", "Cloud Innovator"];
+      const [wordIdx, setWordIdx] = useState(0);
+      const [subIdx, setSubIdx] = useState(0);
+      const [isDeleting, setIsDeleting] = useState(false);
+      const [blink, setBlink] = useState(true);
+
+      useEffect(() => {
+        const timer = setTimeout(() => setBlink(prev => !prev), 500);
+        return () => clearTimeout(timer);
+      }, [blink]);
+
+      useEffect(() => {
+        if (subIdx === words[wordIdx].length + 1 && !isDeleting) {
+          const timeout = setTimeout(() => setIsDeleting(true), 1500);
+          return () => clearTimeout(timeout);
+        }
+        if (subIdx === 0 && isDeleting) {
+          setIsDeleting(false);
+          setWordIdx(prev => (prev + 1) % words.length);
+          return;
+        }
+
+        const typeTimeout = setTimeout(() => {
+          setSubIdx(prev => prev + (isDeleting ? -1 : 1));
+        }, isDeleting ? 50 : 120);
+
+        return () => clearTimeout(typeTimeout);
+      }, [subIdx, isDeleting, wordIdx]);
+
+      return (
+        <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-cyan-500 to-indigo-600 dark:from-indigo-400 dark:via-purple-400 dark:to-pink-400 font-extrabold">
+          {words[wordIdx].substring(0, subIdx)}
+          <span className={`inline-block w-0.5 h-[1em] align-middle bg-blue-600 dark:bg-purple-400 ml-1 ${blink ? 'opacity-100' : 'opacity-0'}`} />
+        </span>
+      );
+    }
+
+    // Animated count statistic counters
+    function MetricCounter({ value, label, suffix = "" }) {
+      const [count, setCount] = useState(0);
+
+      useEffect(() => {
+        let start = 0;
+        const end = parseInt(value, 10);
+        if (isNaN(end)) return;
+        const duration = 1500;
+        const increment = end / (duration / 16);
+
+        const timer = setInterval(() => {
+          start += increment;
+          if (start >= end) {
+            clearInterval(timer);
+            setCount(end);
+          } else {
+            setCount(Math.floor(start));
+          }
+        }, 16);
+
+        return () => clearInterval(timer);
+      }, [value]);
+
+      return (
+        <div className="p-6 rounded-2xl border bg-white dark:bg-slate-900/50 border-slate-200/60 dark:border-slate-800/60 shadow-xl/5 relative overflow-hidden group">
+          <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-blue-600 to-cyan-500 dark:from-purple-500 dark:to-pink-500" />
+          <h3 className="text-4xl md:text-5xl font-display font-black text-slate-900 dark:text-white flex items-baseline">
+            <span>{count}</span>
+            <span className="text-blue-600 dark:text-purple-400 ml-0.5">{suffix}</span>
+          </h3>
+          <p className="text-xs font-bold text-slate-500 dark:text-slate-400 mt-2 uppercase tracking-wider">{label}</p>
+        </div>
+      );
+    }
+
+    // VIEW: Home Page
+    function Home({ setActivePage }) {
+      return (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 flex-1 flex flex-col justify-center relative z-10 animate-[float_1.5s_ease-out_1]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            {/* Intro text */}
+            <div className="lg:col-span-7 space-y-6 text-left">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-blue-500/20 dark:border-purple-500/20 bg-blue-50/50 dark:bg-purple-950/20 text-[10px] font-bold text-blue-600 dark:text-purple-400">
+                <span className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-purple-400 animate-pulse" />
+                Available for remote contracts
+              </div>
+
+              <h1 className="text-5xl sm:text-6xl md:text-7xl font-display font-black tracking-tight leading-[1.05] text-slate-900 dark:text-white">
+                Shavidu Vimukthi
+                <span className="block text-xl sm:text-2xl md:text-3xl mt-3 font-semibold text-slate-500 dark:text-slate-300 font-sans">
+                  I am a <TypingText />
+                </span>
+              </h1>
+
+              <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 max-w-lg leading-relaxed font-light">
+                Architecting high-fidelity digital platforms and scalable cloud systems. Committed to writing maintainable, clean codebases using modern standard guidelines.
+              </p>
+
+              <div className="flex flex-wrap gap-4 pt-2">
+                <button
+                  onClick={() => setActivePage('projects')}
+                  className="px-6 py-3 rounded-xl font-bold text-xs bg-gradient-to-r from-blue-600 to-cyan-500 dark:from-indigo-500 dark:to-pink-500 text-white shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center gap-1.5 group cursor-pointer"
+                >
+                  <span>Explore My Work</span>
+                  <ArrowRightIcon className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </button>
+                <button
+                  onClick={() => setActivePage('contact')}
+                  className="px-6 py-3 rounded-xl font-bold text-xs border border-slate-350 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900 transition-all cursor-pointer"
+                >
+                  Get In Touch
+                </button>
+              </div>
+            </div>
+
+            {/* Shavidu Vimukthi Profile Portrait Showcase */}
+            <div className="lg:col-span-5 relative flex justify-center items-center w-60 h-60 sm:w-72 sm:h-72 md:w-80 md:h-80 mx-auto animate-float-norotate">
+              {/* Glowing Background Mesh behind Portrait */}
+              <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-blue-600 via-cyan-500 to-indigo-600 dark:from-indigo-500 dark:via-purple-500 dark:to-pink-500 animate-glow-shift blur-2xl opacity-60 dark:opacity-80" />
+              
+              {/* Holographic Border Ring */}
+              <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-blue-600 via-cyan-500 to-indigo-600 dark:from-indigo-500 dark:via-purple-500 dark:to-pink-500 animate-border-shift shadow-2xl" />
+              
+              {/* Inner Spotlight Container (Positioned on top, NOT rotating) */}
+              <div className="absolute inset-[3px] rounded-full bg-slate-950 flex items-center justify-center overflow-hidden">
+                {/* Digital Tech Grid Overlay */}
+                <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:16px_16px] opacity-40" />
+                
+                {/* Portrait with Radial Transparency Mask for Seamless Edge Blending */}
+                <img
+                  src="profile.jpg"
+                  alt="Shavidu Vimukthi"
+                  className="w-full h-full object-cover scale-[1.05] hover:scale-110 transition-transform duration-700 select-none pointer-events-none"
+                  style={{
+                    WebkitMaskImage: 'radial-gradient(circle at 50% 45%, black 45%, rgba(0,0,0,0.85) 55%, transparent 72%)',
+                    maskImage: 'radial-gradient(circle at 50% 45%, black 45%, rgba(0,0,0,0.85) 55%, transparent 72%)'
+                  }}
+                />
+              </div>
+            </div>            
+          </div>
+
+          {/* Counts metrics */}
+          <div className="mt-16 md:mt-24 grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <MetricCounter value="3" label="Years Experience" suffix="+" />
+            <MetricCounter value="20" label="Projects Completed" suffix="+" />
+            <MetricCounter value="99" label="Uptime Achieved" suffix=".9%" />
+          </div>
+
+          {/* Design standards */}
+          <div className="mt-16 md:mt-24 space-y-8">
+            <div className="text-center max-w-xl mx-auto space-y-2">
+              <h2 className="text-3xl font-display font-black text-slate-900 dark:text-white">Software Code Standards</h2>
+              <p className="text-xs text-slate-500">Writing decoupled systems to guarantee long-term system scaling and visuals fidelity.</p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+              {[
+                { icon: <CpuIcon className="w-5 h-5" />, title: "Scalable Infrastructure", desc: "Setting up serverless hosting, load routing rules, and decoupled DB queries for microservices." },
+                { icon: <CompassIcon className="w-5 h-5" />, title: "Runtime Performance", desc: "Optimizing DOM layouts rendering, assets compression, network requests latency, and caching tags." },
+                { icon: <EyeIcon className="w-5 h-5" />, title: "Pixel-Perfect Visuals", desc: "Polishing responsive break points layouts, theme settings contrast boundaries, and interactive motions." }
+              ].map((item, idx) => (
+                <div key={idx} className="p-6 rounded-2xl border bg-white dark:bg-slate-900/50 border-slate-200/60 dark:border-slate-800/60 shadow-xl/5 flex flex-col items-start space-y-3 hover:border-slate-300 dark:hover:border-slate-700 transition-colors">
+                  <div className="p-2.5 rounded-xl bg-blue-50 dark:bg-slate-900/60 text-blue-600 dark:text-purple-400">{item.icon}</div>
+                  <h3 className="text-sm font-bold text-slate-800 dark:text-slate-100">{item.title}</h3>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-light">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+        </div>
+      );
+    }
+
+    // VIEW: Projects Filterable Grid
+    function Projects({ selectedTag, setSelectedTag }) {
+      const [search, setSearch] = useState('');
+      const [projects, setProjects] = useState([]);
+
+      const PROJECTS_DATA = [
+        { id: 1, title: "Enterprise E-Commerce Engine", desc: "A modular shopping system built with Stripe payments, checkout alerts, and Postgres index optimization.", longDesc: "Handles 5k+ concurrent orders. Wrote background worker cron jobs to synchronize product stock logs.", tags: ["React", "Node.js", "TypeScript", "PostgreSQL"], icon: <CpuIcon className="w-6 h-6" />, gradient: "from-blue-600 via-indigo-600 to-cyan-500", github: "#", live: "#" },
+        { id: 2, title: "AWS Monitoring Analytics Dashboard", desc: "A DevOps dashboard tracking container workloads, resource spikes, and network bytes in real-time.", longDesc: "Integrated AWS CloudWatch APIs. Renders live updates via WebSocket nodes on a canvas chart.", tags: ["Cloud", "React", "DevOps", "AWS"], icon: <CloudLightningIcon className="w-6 h-6" />, gradient: "from-pink-500 via-purple-600 to-indigo-500", github: "#", live: "#" },
+        { id: 3, title: "AI Search Helper Chatbot", desc: "An internal vector-based file search assistant using LLMs to fetch enterprise database information.", longDesc: "Configured embeddings models with Pinecone databases. Built a custom React chat container with type transitions.", tags: ["Next.js", "Node.js", "Cloud", "AI"], icon: <LayersIcon className="w-6 h-6" />, gradient: "from-emerald-500 via-teal-600 to-cyan-500", github: "#", live: "#" },
+        { id: 4, title: "WebSocket Realtime Canvas", desc: "A collaborative drawing whiteboard workspace where multiple users can drag, draw, and share edits.", longDesc: "Leveraged HTML5 Canvas APIs with Socket.io nodes, optimizing coordinates updates to minimize network latency.", tags: ["React", "Node.js", "TypeScript"], icon: <KanbanSquareIcon className="w-6 h-6" />, gradient: "from-amber-500 via-orange-600 to-pink-500", github: "#", live: "#" },
+        { id: 5, title: "Secure API Traffic Gateway", desc: "A gateway router managing route proxying, rate-limiting tokens, and JWT tokens checks.", longDesc: "Programmed in Fastify. Employs Redis sliding-window memory indexes to control heavy traffic bursts.", tags: ["Node.js", "Cloud", "DevOps", "Redis"], icon: <ShieldAlertIcon className="w-6 h-6" />, gradient: "from-rose-500 via-red-600 to-orange-500", github: "#", live: "#" }
+      ];
+
+      const allTags = ["All", ...new Set(PROJECTS_DATA.flatMap(p => p.tags))];
+
+      useEffect(() => {
+        let list = PROJECTS_DATA;
+        if (search.trim()) {
+          list = list.filter(p => p.title.toLowerCase().includes(search.toLowerCase()) || p.desc.toLowerCase().includes(search.toLowerCase()));
+        }
+        if (selectedTag && selectedTag !== "All") {
+          list = list.filter(p => p.tags.includes(selectedTag));
+        }
+        setProjects(list);
+      }, [search, selectedTag]);
+
+      return (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 flex-1 flex flex-col justify-start text-left animate-[float_1.5s_ease-out_1]">
+          <div className="space-y-3 mb-8">
+            <h1 className="text-4xl md:text-5xl font-display font-black text-slate-900 dark:text-white tracking-tight">Selected Engineering Works</h1>
+            <p className="text-slate-500 max-w-xl text-xs md:text-sm font-light">A showcase of full-stack services, DevOps container pipelines, and high-fidelity interface systems built by Shavidu.</p>
+          </div>
+
+          {/* Filtering controls */}
+          <div className="flex flex-col md:flex-row gap-4 justify-between items-center mb-8 pb-4 border-b border-slate-200/50 dark:border-slate-800/50">
+            <div className="flex flex-wrap gap-1.5 w-full md:w-auto">
+              {allTags.map(tag => (
+                <button
+                  key={tag}
+                  onClick={() => setSelectedTag(tag)}
+                  className={`px-3 py-1.5 rounded-xl text-[10px] font-bold transition-all cursor-pointer ${
+                    (selectedTag === tag || (!selectedTag && tag === "All"))
+                      ? 'bg-blue-600 dark:bg-purple-600 text-white shadow-md'
+                      : 'bg-white dark:bg-slate-900 text-slate-500 border border-slate-200 dark:border-slate-800'
+                  }`}
+                >
+                  {tag}
+                </button>
+              ))}
+            </div>
+            <div className="relative w-full md:w-72">
+              <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+              <input
+                type="text"
+                placeholder="Search projects..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="w-full pl-9 pr-4 py-2 text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-slate-900 dark:text-white focus:outline-none"
+              />
+            </div>
+          </div>
+
+          {/* Grid list */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {projects.map(project => (
+              <div key={project.id} className="flex flex-col rounded-2xl border bg-white dark:bg-slate-900/50 border-slate-200/60 dark:border-slate-800/60 overflow-hidden shadow-xl/5 hover:border-slate-350 dark:hover:border-slate-700 transition-colors group">
+                
+                {/* Visual Header */}
+                <div className={`relative h-40 w-full bg-gradient-to-tr ${project.gradient} flex items-center justify-center text-white overflow-hidden`}>
+                  <div className="absolute inset-0 bg-slate-900/10 opacity-30 bg-[linear-gradient(45deg,rgba(0,0,0,0.1)_25%,transparent_25%),linear-gradient(-45deg,rgba(0,0,0,0.1)_25%,transparent_25%)] bg-[size:12px_12px]" />
+                  <div className="w-12 h-12 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center shadow-lg relative z-10 transition-transform group-hover:scale-105 duration-300">
+                    {project.icon}
+                  </div>
+                  
+                  {/* Overlay buttons */}
+                  <div className="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-4 z-20">
+                    <a href={project.github} className="p-2 rounded-full bg-white text-slate-950 hover:scale-110 transition-transform"><GithubIcon className="w-4 h-4" /></a>
+                    <a href={project.live} className="p-2 rounded-full bg-white text-slate-950 hover:scale-110 transition-transform"><ExternalLinkIcon className="w-4 h-4" /></a>
+                  </div>
+                </div>
+
+                {/* Details */}
+                <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+                  <div className="space-y-1.5">
+                    <h3 className="text-base font-bold text-slate-800 dark:text-slate-100 group-hover:text-blue-500 dark:group-hover:text-purple-400 transition-colors">{project.title}</h3>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-light">{project.desc}</p>
+                  </div>
+                  <div className="space-y-3">
+                    <div className="text-[10px] text-slate-400 dark:text-slate-500 border-t border-slate-100 dark:border-slate-800 pt-2.5 italic">{project.longDesc}</div>
+                    <div className="flex flex-wrap gap-1">
+                      {project.tags.map(t => (
+                        <span key={t} onClick={() => setSelectedTag(t)} className="px-2 py-0.5 rounded text-[8px] font-bold uppercase tracking-wider bg-slate-50 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800 text-slate-500 hover:border-blue-500/50 cursor-pointer">{t}</span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            ))}
+          </div>
+
+        </div>
+      );
+    }
+
+    // VIEW: Experience Milestone Timeline & Scroll Skills
+    function Experience() {
+      const TIMELINE_DATA = [
+        { id: 1, type: "work", role: "Senior Full Stack Architect (Contract)", company: "Freelance / Remote Consulting", period: "2024 - Present", desc: "Spearheaded custom application developments, cloud hosting orchestrations, and visual assets setups. Configured Docker container pipelines, optimized site loadings, and integrated stripe payment flows.", icon: <BriefcaseIcon className="w-4 h-4 text-white" />, color: "bg-blue-600" },
+        { id: 2, type: "work", role: "Full Stack Developer", company: "Apex Code Labs", period: "2022 - 2024", desc: "Built headless e-commerce storefronts, customized admin panels, and connected relational SQL databases. Wrote Jest tests to achieve 90% codebase coverage. Monitored server uptime using CloudWatch analytics nodes.", icon: <BriefcaseIcon className="w-4 h-4 text-white" />, color: "bg-cyan-500" },
+        { id: 3, type: "education", role: "B.Sc. (Hons) in Computer Science & Engineering", company: "University of Moratuwa", period: "2019 - 2023", desc: "Graduated with honors. Specialization in systems architecture, parallel programming, and web technology models. Conducted thesis on decentralized web models.", icon: <GraduationCapIcon className="w-4 h-4 text-white" />, color: "bg-emerald-500" },
+        { id: 4, type: "work", role: "Junior Web Developer Intern", company: "ByteCraft Solutions", period: "2021 (6 Mos)", desc: "Developed reusable React UI components, fixed responsive bugs in responsive viewports, and connected external Restful APIs. Authored developer docs describing build configurations.", icon: <BriefcaseIcon className="w-4 h-4 text-white" />, color: "bg-amber-500" }
+      ];
+
+      const SKILLS = {
+        Frontend: [
+          { name: "React 19 / Core JSX", level: 95 },
+          { name: "Tailwind CSS v3 & v4", level: 95 },
+          { name: "Babel CDN & Scripts", level: 90 },
+          { name: "CSS Custom Motions", level: 85 }
+        ],
+        Backend: [
+          { name: "Node.js (Fastify / Express)", level: 90 },
+          { name: "RESTful & GraphQL API Routers", level: 90 },
+          { name: "PostgreSQL & SQL Indexes", level: 85 },
+          { name: "Redis sliding memory caches", level: 80 }
+        ],
+        DevOps: [
+          { name: "Docker Container Pipelines", level: 85 },
+          { name: "AWS S3 / ECS / CloudWatch", level: 80 },
+          { name: "GitHub Actions CI/CD", level: 90 }
+        ]
+      };
+
+      return (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 flex-1 flex flex-col justify-start text-left animate-[float_1.5s_ease-out_1]">
+          <div className="space-y-3 mb-10">
+            <h1 className="text-4xl md:text-5xl font-display font-black text-slate-900 dark:text-white tracking-tight">Journey & Technical Capabilities</h1>
+            <p className="text-slate-500 max-w-xl text-xs md:text-sm font-light">Mapping career landmarks, engineering degrees, and current skill set proficiency metrics.</p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            
+            {/* Timeline column */}
+            <div className="lg:col-span-6 relative">
+              <h2 className="text-2xl font-display font-extrabold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+                <CompassIcon className="w-5 h-5 text-blue-600 dark:text-purple-400" /> Milestones Timeline
+              </h2>
+              <div className="absolute left-6 top-16 bottom-4 w-0.5 bg-slate-200 dark:bg-slate-800" />
+              <div className="space-y-6">
+                {TIMELINE_DATA.map(item => (
+                  <div key={item.id} className="relative pl-12 group transition-transform duration-350 hover:translate-x-1">
+                    <div className={`absolute left-3 top-1 -translate-x-1/2 w-6 h-6 rounded-full ${item.color} flex items-center justify-center shadow-md ring-4 ring-slate-50 dark:ring-slate-950 z-10`}>
+                      {item.icon}
+                    </div>
+                    <div className="p-5 rounded-2xl border bg-white dark:bg-slate-900/50 border-slate-200/60 dark:border-slate-800/60 shadow-xl/5">
+                      <span className="text-[9px] font-bold text-blue-600 dark:text-purple-400 tracking-wider block mb-1 uppercase">{item.period}</span>
+                      <h3 className="text-sm font-extrabold text-slate-800 dark:text-white leading-tight">{item.role}</h3>
+                      <h4 className="text-[10px] font-bold text-slate-400 dark:text-slate-500 mb-2">{item.company}</h4>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-light">{item.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Skills column */}
+            <div className="lg:col-span-6 space-y-6">
+              <h2 className="text-2xl font-display font-extrabold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+                <HammerIcon className="w-5 h-5 text-blue-600 dark:text-purple-400" /> Skills Inventory
+              </h2>
+              <div className="space-y-6">
+                {Object.entries(SKILLS).map(([cat, list]) => (
+                  <div key={cat} className="p-5 rounded-2xl border bg-white dark:bg-slate-900/50 border-slate-200/60 dark:border-slate-800/60 shadow-xl/5">
+                    <h3 className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-4 border-b border-slate-100 dark:border-slate-850 pb-2">{cat}</h3>
+                    <div className="space-y-4">
+                      {list.map((skill, sIdx) => (
+                        <div key={sIdx} className="space-y-1">
+                          <div className="flex justify-between items-center text-[10px] font-bold">
+                            <span className="text-slate-700 dark:text-slate-350">{skill.name}</span>
+                            <span className="text-blue-600 dark:text-purple-400">{skill.level}%</span>
+                          </div>
+                          <div className="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                            <div className="h-full bg-gradient-to-r from-blue-600 to-cyan-500 dark:from-indigo-500 dark:to-pink-500 rounded-full transition-all duration-[1500ms]" style={{ width: `${skill.level}%` }} />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+          </div>
+        </div>
+      );
+    }
+
+    // VIEW: Services 3D-Tilt Offerings
+    function Services({ setActivePage }) {
+      const SERVICES_DATA = [
+        { id: 1, title: "Custom Full-Stack Apps", desc: "Development of fast, responsive, and SEO-optimized web systems utilizing modern decoupled architectures.", bullets: ["CMS integrations & SSR configs", "Custom interactive dashboards", "WebSocket telemetry feeds", "Database indexes setups"], icon: <MonitorIcon className="w-5 h-5 text-blue-600 dark:text-purple-400" /> },
+        { id: 2, title: "UX Wireframing & Motion", desc: "Designing high-fidelity prototypes and custom vector transition motions that maximize client retention.", bullets: ["Figma design files parsing", "Tailwind styling configurations", "Pure CSS keyframe loops", "Scroll-active trigger bars"], icon: <SparklesIcon className="w-5 h-5 text-pink-500 dark:text-pink-400" /> },
+        { id: 3, title: "Cloud Systems & API Security", desc: "Setting up lightweight API routing gateways with rate-limiting tokens policies and serverless nodes hosting.", bullets: ["Sliding rate limit cache nodes", "Docker container registries", "AWS ECS load balancing", "Fastify OAuth validators"], icon: <ServerIcon className="w-5 h-5 text-cyan-600 dark:text-cyan-400" /> }
+      ];
+
+      return (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 flex-1 flex flex-col justify-start text-left animate-[float_1.5s_ease-out_1]">
+          <div className="space-y-3 mb-10">
+            <h1 className="text-4xl md:text-5xl font-display font-black text-slate-900 dark:text-white tracking-tight">Engineering Packages & Services</h1>
+            <p className="text-slate-500 max-w-xl text-xs md:text-sm font-light">Custom software packages focused on clean code implementation, visual aesthetics, and database optimization.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {SERVICES_DATA.map(service => {
+              const cardRef = useRef(null);
+              const [tilt, setTilt] = useState({ x: 0, y: 0 });
+
+              const handleMove = (e) => {
+                if (!cardRef.current) return;
+                const rect = cardRef.current.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                setTilt({ x: -(y / (rect.height / 2)) * 6, y: (x / (rect.width / 2)) * 6 });
+              };
+
+              return (
+                <div
+                  ref={cardRef}
+                  onMouseMove={handleMove}
+                  onMouseLeave={() => setTilt({ x: 0, y: 0 })}
+                  style={{
+                    transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+                    transformStyle: 'preserve-3d',
+                    perspective: '1000px',
+                    transition: 'transform 0.1s ease-out'
+                  }}
+                  key={service.id}
+                  className="p-6 rounded-3xl border bg-white dark:bg-slate-900/50 border-slate-200/60 dark:border-slate-800/60 shadow-xl/5 flex flex-col justify-between group transition-colors duration-300"
+                >
+                  <div style={{ transform: 'translateZ(30px)' }} className="space-y-4 flex-1 flex flex-col justify-between">
+                    
+                    <div className="space-y-4">
+                      <div className="flex justify-between items-center">
+                        <div className="p-3 rounded-2xl bg-blue-500/10 dark:bg-purple-500/10 shrink-0">{service.icon}</div>
+                        <span className="text-[10px] font-bold text-slate-400 tracking-wider">Service 0{service.id}</span>
+                      </div>
+                      
+                      <div className="space-y-1">
+                        <h3 className="text-lg font-bold text-slate-800 dark:text-white leading-tight">{service.title}</h3>
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-light">{service.desc}</p>
+                      </div>
+                    </div>
+
+                    <ul className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                      {service.bullets.map((b, bIdx) => (
+                        <li key={bIdx} className="flex items-center gap-2 text-[10px] text-slate-600 dark:text-slate-400 font-light">
+                          <span className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-purple-500 shrink-0" />
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                  </div>
+
+                  <div className="pt-6 mt-6 border-t border-slate-100 dark:border-slate-800">
+                    <button onClick={() => setActivePage('contact')} className="w-full py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-[10px] font-bold text-slate-600 dark:text-slate-350 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+                      <span>Request Quote Report</span>
+                      <ArrowRightIcon className="w-3 h-3" />
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Consultation panel */}
+          <div className="mt-12 p-8 md:p-10 rounded-3xl border bg-white dark:bg-slate-900/50 border-slate-200/60 dark:border-slate-800/60 shadow-xl/5 relative overflow-hidden">
+            <div className="max-w-xl space-y-3 relative z-10">
+              <h3 className="text-xl font-bold text-slate-800 dark:text-white">Need a detailed engineering strategy?</h3>
+              <p className="text-[11px] text-slate-500 leading-relaxed font-light">Whether you are planning a SaaS structure, running code performance tests, or looking to migrate servers configurations, we can define a clear modular checklist that meets your targets.</p>
+              <div className="pt-2">
+                <button onClick={() => setActivePage('contact')} className="px-5 py-2.5 rounded-xl font-bold text-[10px] bg-gradient-to-r from-blue-600 to-cyan-500 dark:from-indigo-500 dark:to-pink-500 text-white cursor-pointer hover:scale-102 transition-transform">Get Strategy Report</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      );
+    }
+
+    // VIEW: Contact form with animated inputs & validations
+    function Contact() {
+      const { showToast } = useContext(AuthContext);
+      const [form, setForm] = useState({ name: '', email: '', message: '' });
+      const [focused, setFocused] = useState({});
+      const [errors, setErrors] = useState({});
+      const [ok, setOk] = useState(false);
+      const [liveLocation, setLiveLocation] = useState('Colombo, Sri Lanka');
+
+      useEffect(() => {
+        let isMounted = true;
+
+        const fetchIpLocation = async () => {
+          try {
+            const res = await fetch('https://ipapi.co/json/');
+            if (res.ok) {
+              const data = await res.json();
+              if (data && data.city && data.country_name) {
+                if (isMounted) setLiveLocation(`${data.city}, ${data.country_name}`);
+                return;
+              }
+            }
+          } catch (e) {
+            console.warn("ipapi lookup failed, trying fallback...", e);
+          }
+
+          try {
+            const res = await fetch('https://ipinfo.io/json');
+            if (res.ok) {
+              const data = await res.json();
+              if (data && data.city && data.country) {
+                if (isMounted) setLiveLocation(`${data.city}, ${data.country}`);
+                return;
+              }
+            }
+          } catch (e) {
+            console.warn("ipinfo lookup failed", e);
+          }
+        };
+
+        fetchIpLocation();
+
+        if (navigator.geolocation) {
+          navigator.geolocation.getCurrentPosition(
+            async (position) => {
+              const { latitude, longitude } = position.coords;
+              try {
+                const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`);
+                if (res.ok) {
+                  const data = await res.json();
+                  if (data && data.address) {
+                    const city = data.address.city || data.address.town || data.address.village || data.address.suburb || '';
+                    const country = data.address.country || '';
+                    if (city && country && isMounted) {
+                      setLiveLocation(`${city}, ${country}`);
+                    }
+                  }
+                }
+              } catch (e) {
+                console.warn("OSM reverse geocoding failed", e);
+              }
+            },
+            (err) => {
+              console.log("GPS geolocation not available or blocked, using IP default");
+            }
+          );
+        }
+
+        return () => {
+          isMounted = false;
+        };
+      }, []);
+
+      const handleChange = (e) => {
+        const { name, value } = e.target;
+        setForm(prev => ({ ...prev, [name]: value }));
+        if (errors[name]) setErrors(prev => ({ ...prev, [name]: '' }));
+      };
+
+      const handleValidate = () => {
+        const errs = {};
+        if (!form.name.trim()) errs.name = 'Name is required';
+        if (!form.email.trim() || !form.email.includes('@')) errs.email = 'Valid email is required';
+        if (form.message.trim().length < 10) errs.message = 'Message must be at least 10 characters';
+        setErrors(errs);
+        return Object.keys(errs).length === 0;
+      };
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        if (!handleValidate()) return;
+        setOk(true);
+        showToast('Inquiry request submitted successfully.', 'success');
+      };
+
+      const handleDownload = () => {
+        showToast('Simulating CV PDF download...', 'info');
+        setTimeout(() => {
+          showToast('Downloaded Shavidu_Vimukthi_Resume.pdf successfully.', 'success');
+        }, 1200);
+      };
+
+      return (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 flex-1 flex flex-col justify-start text-left animate-[float_1.5s_ease-out_1]">
+          <div className="space-y-3 mb-10">
+            <h1 className="text-4xl md:text-5xl font-display font-black text-slate-900 dark:text-white tracking-tight">Let's Build Something</h1>
+            <p className="text-slate-500 max-w-xl text-xs md:text-sm font-light">Open an inquiry channel for freelance jobs, code auditing consultation, or business partnerships.</p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            
+            {/* Direct details */}
+            <div className="lg:col-span-5 space-y-6">
+              <div className="space-y-3">
+                <h2 className="text-xl font-bold text-slate-800 dark:text-white">Direct Contact Details</h2>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-light">Reach out using the details below, or download a compiled profile outline detailing Shavidu's background.</p>
+              </div>
+
+              <div className="space-y-4">
+                {[
+                  { icon: <MailIcon className="w-5 h-5 text-blue-600 dark:text-purple-400" />, title: "Email Address", detail: "shaviduv@gmail.com", note: "Checked daily" },
+                  { icon: <MapPinIcon className="w-5 h-5 text-blue-600 dark:text-purple-400" />, title: "Location", detail: liveLocation, note: "Live location parsed dynamically" },
+                  { icon: <ClockIcon className="w-5 h-5 text-blue-600 dark:text-purple-400" />, title: "Response Latency", detail: "Within 24 Hours", note: "Monday — Friday" }
+                ].map((item, idx) => (
+                  <div key={idx} className="flex gap-4 p-4 rounded-2xl border bg-white dark:bg-slate-900/50 border-slate-200/60 dark:border-slate-800/60 shadow-xl/5">
+                    <div className="p-2 bg-blue-500/10 dark:bg-purple-500/10 rounded-xl flex items-center justify-center shrink-0 w-10 h-10">{item.icon}</div>
+                    <div>
+                      <h4 className="text-[10px] font-bold text-slate-500">{item.title}</h4>
+                      <p className="text-xs font-bold text-slate-800 dark:text-white mt-0.5">{item.detail}</p>
+                      <p className="text-[9px] text-slate-400 dark:text-slate-500 mt-0.5">{item.note}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-4 border-t border-slate-200/50 dark:border-slate-800/50 space-y-3">
+                <button onClick={handleDownload} className="w-full py-3.5 bg-gradient-to-r from-blue-600 to-cyan-500 dark:from-indigo-500 dark:to-pink-500 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-2 cursor-pointer shadow-md">
+                  <DownloadIcon className="w-4 h-4" /> <span>Download Resume CV</span>
+                </button>
+                
+                <div className="flex gap-2">
+                  <a href="#" className="flex-1 py-2.5 rounded-xl border border-slate-250 dark:border-slate-800 bg-white dark:bg-slate-900/30 text-xs font-bold text-slate-600 dark:text-slate-400 flex items-center justify-center gap-1.5"><GithubIcon className="w-4 h-4" /> Github</a>
+                  <a href="#" className="flex-1 py-2.5 rounded-xl border border-slate-250 dark:border-slate-800 bg-white dark:bg-slate-900/30 text-xs font-bold text-slate-600 dark:text-slate-400 flex items-center justify-center gap-1.5"><LinkedinIcon className="w-4 h-4" /> Linkedin</a>
+                </div>
+              </div>
+            </div>
+
+            {/* Form */}
+            <div className="lg:col-span-7">
+              <div className="p-6 md:p-8 rounded-3xl border bg-white dark:bg-slate-900/50 border-slate-200/60 dark:border-slate-800/60 shadow-xl/5 relative min-h-[350px] flex flex-col justify-center">
+                {!ok ? (
+                  <form onSubmit={handleSubmit} className="space-y-4">
+                    <h3 className="text-base font-bold text-slate-800 dark:text-white mb-2">Send Inquiry Message</h3>
+                    
+                    {/* Name input */}
+                    <div className="relative">
+                      <input 
+                        type="text" 
+                        name="name" 
+                        value={form.name} 
+                        onChange={handleChange}
+                        onFocus={() => setFocused(prev => ({ ...prev, name: true }))}
+                        onBlur={() => setFocused(prev => ({ ...prev, name: false }))}
+                        className={`w-full px-4 pt-5 pb-1.5 text-xs bg-slate-50 dark:bg-slate-900 border ${errors.name ? 'border-rose-500' : 'border-slate-200 dark:border-slate-800'} rounded-xl focus:outline-none`}
+                      />
+                      <label className={`absolute left-4 top-1/2 -translate-y-1/2 text-[9px] font-bold text-slate-400 uppercase tracking-wider transition-all pointer-events-none ${
+                        focused.name || form.name ? 'top-1.5 scale-90 translate-y-0 text-blue-600 dark:text-purple-400' : ''
+                      }`}>Full Name</label>
+                      {errors.name && <p className="text-[9px] text-rose-500 mt-1">{errors.name}</p>}
+                    </div>
+
+                    {/* Email input */}
+                    <div className="relative">
+                      <input 
+                        type="email" 
+                        name="email" 
+                        value={form.email} 
+                        onChange={handleChange}
+                        onFocus={() => setFocused(prev => ({ ...prev, email: true }))}
+                        onBlur={() => setFocused(prev => ({ ...prev, email: false }))}
+                        className={`w-full px-4 pt-5 pb-1.5 text-xs bg-slate-50 dark:bg-slate-900 border ${errors.email ? 'border-rose-500' : 'border-slate-200 dark:border-slate-800'} rounded-xl focus:outline-none`}
+                      />
+                      <label className={`absolute left-4 top-1/2 -translate-y-1/2 text-[9px] font-bold text-slate-400 uppercase tracking-wider transition-all pointer-events-none ${
+                        focused.email || form.email ? 'top-1.5 scale-90 translate-y-0 text-blue-600 dark:text-purple-400' : ''
+                      }`}>Email Address</label>
+                      {errors.email && <p className="text-[9px] text-rose-500 mt-1">{errors.email}</p>}
+                    </div>
+
+                    {/* Message textarea */}
+                    <div className="relative">
+                      <textarea 
+                        name="message" 
+                        value={form.message} 
+                        onChange={handleChange}
+                        onFocus={() => setFocused(prev => ({ ...prev, message: true }))}
+                        onBlur={() => setFocused(prev => ({ ...prev, message: false }))}
+                        rows="4"
+                        className={`w-full px-4 pt-5 pb-1.5 text-xs bg-slate-50 dark:bg-slate-900 border ${errors.message ? 'border-rose-500' : 'border-slate-200 dark:border-slate-800'} rounded-xl focus:outline-none resize-none`}
+                      />
+                      <label className={`absolute left-4 top-4 text-[9px] font-bold text-slate-400 uppercase tracking-wider transition-all pointer-events-none ${
+                        focused.message || form.message ? 'top-1.5 scale-90 translate-y-0 text-blue-600 dark:text-purple-400' : ''
+                      }`}>Inquiry message details...</label>
+                      {errors.message && <p className="text-[9px] text-rose-500 mt-1">{errors.message}</p>}
+                    </div>
+
+                    <button type="submit" className="w-full py-3 bg-gradient-to-r from-blue-600 to-cyan-500 dark:from-indigo-500 dark:to-pink-500 text-white font-bold text-xs rounded-xl flex items-center justify-center gap-1.5 cursor-pointer shadow-md">
+                      <span>Submit Inquiry Request</span> <SendIcon className="w-3.5 h-3.5" />
+                    </button>
+
+                  </form>
+                ) : (
+                  <div className="flex flex-col items-center text-center p-4 space-y-4">
+                    <div className="w-14 h-14 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 flex items-center justify-center"><CheckCircle2Icon className="w-8 h-8" /></div>
+                    <div className="space-y-1.5">
+                      <h3 className="text-base font-extrabold text-slate-800 dark:text-white">Message Dispatched!</h3>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 max-w-xs leading-relaxed font-light">Shavidu Vimukthi has received your inquiry parameters and will get back to you within 24 working hours.</p>
+                    </div>
+                    <button onClick={() => setOk(false)} className="px-5 py-2 border border-slate-200 dark:border-slate-800 rounded-xl text-[10px] font-bold text-slate-500 cursor-pointer">Submit Another inquiry</button>
+                  </div>
+                )}
+              </div>
+            </div>
+
+          </div>
+        </div>
+      );
+    }
+
+
+    // ==========================================
+    // 5. MAIN SHELL & PAGE TRANSITIONS COORDINATOR
+    // ==========================================
+    function AppContent() {
+      const [activePage, setActivePage] = useState('home');
+      const [selectedTag, setSelectedTag] = useState('All');
+      const [searchOpen, setSearchOpen] = useState(false);
+      const [authOpen, setAuthOpen] = useState(false);
+
+      // Keyboard keybind listeners for Ctrl+K global search
+      useEffect(() => {
+        const handleKeys = (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            setSearchOpen(prev => !prev);
+          }
+        };
+        window.addEventListener('keydown', handleKeys);
+        return () => window.removeEventListener('keydown', handleKeys);
+      }, []);
+
+      const renderPage = () => {
+        switch (activePage) {
+          case 'home': return <Home setActivePage={setActivePage} />;
+          case 'projects': return <Projects selectedTag={selectedTag} setSelectedTag={setSelectedTag} />;
+          case 'experience': return <Experience />;
+          case 'services': return <Services setActivePage={setActivePage} />;
+          case 'contact': return <Contact />;
+          default: return <Home setActivePage={setActivePage} />;
+        }
+      };
+
+      return (
+        <div className="relative min-h-screen flex flex-col overflow-x-hidden">
+          <FloatingShapes />
+          
+          <Navbar 
+            activePage={activePage} 
+            setActivePage={setActivePage}
+            onOpenSearch={() => setSearchOpen(true)}
+            onOpenAuth={() => setAuthOpen(true)}
+          />
+
+          <main className="flex-1 flex flex-col relative z-10">
+            {renderPage()}
+          </main>
+
+          <Footer setActivePage={setActivePage} />
+
+          <Chatbot setActivePage={setActivePage} />
+
+          <AuthModal isOpen={authOpen} onClose={() => setAuthOpen(false)} />
+          
+          <GlobalSearch 
+            isOpen={searchOpen} 
+            onClose={() => setSearchOpen(false)} 
+            setActivePage={setActivePage}
+            setSelectedTag={setSelectedTag}
+          />
+
+          <Toast />
+        </div>
+      );
+    }
+
+    function App() {
+      return (
+        <ThemeProvider>
+          <AuthProvider>
+            <AppContent />
+          </AuthProvider>
+        </ThemeProvider>
+      );
+    }
+
+    // Bootstrap React tree into DOM container
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>
